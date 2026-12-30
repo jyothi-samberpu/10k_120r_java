@@ -1,67 +1,60 @@
 
 class Student {
-
     static void displayCollege() {
         System.out.println("College: Guru Nanak Institutions");
     }
 
     static {
-        System.out.println("Student Static Block");
         displayCollege();
     }
 }
 
 class Employee {
-
     void displayEmployee() {
-        System.out.println("Employee Name: Jyothi");
+        System.out.println("Employee: Jyothi");
         System.out.println("Employee ID: 101");
-        System.out.println("Salary: 30000");
     }
 
     {
-        System.out.println("Employee Non-Static Block");
         displayEmployee();
     }
 }
 
 class Product {
-
     static void displayProduct() {
-        System.out.println("Product Name: Laptop");
-        System.out.println("Product Price: 50000");
+        System.out.println("Product: Laptop");
+        System.out.println("Price: 50000");
     }
 
     {
-        System.out.println("Product Non-Static Block");
         displayProduct();
     }
 }
 
 class Demo {
-
     static void staticMethod() {
-        System.out.println("Static Method Executed");
+        System.out.println("Static Method");
     }
 
     void nonStaticMethod() {
-        System.out.println("Non-Static Method Executed");
+        System.out.println("Non-Static Method");
     }
 
     static {
-        System.out.println("Demo Static Block");
         staticMethod();
     }
 
     {
-        System.out.println("Demo Non-Static Block");
         staticMethod();
         nonStaticMethod();
+    }
+
+    public static void main(String[] args) {
+        Demo d = new Demo();
     }
 }
 
 class Test {
-
     static void staticMethod() {
         System.out.println("Test Static Method");
     }
@@ -71,67 +64,68 @@ class Test {
     }
 
     static {
-        System.out.println("Test Static Block");
-
-        // Calling static method directly
         staticMethod();
 
-        // Direct call causes compilation error:
-        // nonStaticMethod();
+        // nonStaticMethod(); // Compilation error:
+        // Non-static method cannot be called directly
+        // inside a static block.
+    }
 
-        // Correct way: create an object
+    public static void main(String[] args) {
         Test t = new Test();
         t.nonStaticMethod();
     }
 }
 
-public class Methods2 {
+public class Method2 {
 
     // STEP 2: VOID METHODS WITH ARGUMENTS
 
-    static void calculateTravelExpenses(int busFare, int foodExpenses, int hotelCharges) {
-        int total = busFare + foodExpenses + hotelCharges;
+    static void calculateTravelExpenses(
+            double transport, double food, double stay) {
+        double total = transport + food + stay;
         System.out.println("Travel Expenses: " + total);
     }
 
-    static void calculateAnnualSalary(int monthlySalary) {
-        int annualSalary = monthlySalary * 12;
+    static void calculateAnnualSalary(double monthlySalary) {
+        double annualSalary = monthlySalary * 12;
         System.out.println("Annual Salary: " + annualSalary);
     }
 
-    static void calculateBill(int price, int quantity) {
-        int total = price * quantity;
-        System.out.println("Total Bill: " + total);
+    static void calculateBill(int quantity, double price) {
+        double bill = quantity * price;
+        System.out.println("Bill Amount: " + bill);
     }
 
-    static void calculateInterest(int p, int t, int r) {
-        int interest = (p * t * r) / 100;
+    static void calculateInterest(
+            double principal, double rate, double time) {
+        double interest = (principal * rate * time) / 100;
         System.out.println("Simple Interest: " + interest);
     }
 
-    static void calculateArea(int length, int breadth) {
-        int area = length * breadth;
+    static void calculateArea(double length, double width) {
+        double area = length * width;
         System.out.println("Rectangle Area: " + area);
     }
 
-    static void calculateTotal(int m1, int m2, int m3, int m4, int m5) {
-        int total = m1 + m2 + m3 + m4 + m5;
-        System.out.println("Total Marks: " + total);
+    static void calculateTotal(int a, int b, int c) {
+        int total = a + b + c;
+        System.out.println("Total: " + total);
     }
 
     static void swap(int a, int b) {
-        System.out.println("Before Swapping: a=" + a + ", b=" + b);
+        System.out.println("Before Swap: a = " + a + ", b = " + b);
 
         int temp = a;
         a = b;
         b = temp;
 
-        System.out.println("After Swapping: a=" + a + ", b=" + b);
+        System.out.println("After Swap: a = " + a + ", b = " + b);
     }
 
     // STEP 3: RETURN TYPE METHODS WITH ARGUMENTS
 
-    static int calculateDistance(int speed, int time) {
+    static double calculateDistance(double speed, double time) {
         return speed * time;
     }
 
@@ -139,31 +133,31 @@ public class Methods2 {
         return price - (price * discount / 100);
     }
 
-    static int calculateRent(int rentPerDay, int numberOfDays) {
-        return rentPerDay * numberOfDays;
+    static double calculateRent(double monthlyRent, int months) {
+        return monthlyRent * months;
     }
 
-    static double calculateFuelCost(double fuelPrice, double litres) {
-        return fuelPrice * litres;
+    static double calculateFuelCost(double litres, double pricePerLitre) {
+        return litres * pricePerLitre;
     }
 
-    static int calculateWorkingHours(int days, int hoursPerDay) {
-        return days * hoursPerDay;
+    static double calculateWorkingHours(double start, double end) {
+        return end - start;
     }
 
-    static int calculateInternetBill(int monthlyCharge, int extraUsageCharge) {
-        return monthlyCharge + extraUsageCharge;
+    static double calculateInternetBill(double dataUsed, double rate) {
+        return dataUsed * rate;
     }
 
-    static int calculatePrintingCost(int costPerPage, int numberOfPages) {
-        return costPerPage * numberOfPages;
+    static double calculatePrintingCost(int pages, double costPerPage) {
+        return pages * costPerPage;
     }
 
     static double calculateTriangleArea(double base, double height) {
-        return (base * height) / 2;
+        return 0.5 * base * height;
     }
 
-    static int calculateSquarePerimeter(int side) {
+    static double calculateSquarePerimeter(double side) {
         return 4 * side;
     }
 
@@ -173,34 +167,38 @@ public class Methods2 {
 
     public static void main(String[] args) {
 
-        System.out.println("===== STEP 1 =====");
+        // STEP 1: DEMONSTRATE CLASSES
+        Student.displayCollege();
 
-        new Student();
-        new Employee();
-        new Product();
-        new Demo();
-        new Test();
+        Employee e = new Employee();
 
-        System.out.println("\n===== STEP 2 =====");
+        Product p = new Product();
 
-        calculateTravelExpenses(500, 1000, 2000);
+        Demo d = new Demo();
+
+        Test t = new Test();
+        t.nonStaticMethod();
+
+        // STEP 2: VOID METHODS
+
+        calculateTravelExpenses(2000, 1500, 3000);
         calculateAnnualSalary(30000);
-        calculateBill(100, 5);
-        calculateInterest(10000, 2, 5);
-        calculateArea(10, 5);
-        calculateTotal(90, 80, 70, 85, 95);
+        calculateBill(5, 100);
+        calculateInterest(10000, 5, 2);
+        calculateArea(10, 20);
+        calculateTotal(10, 20, 30);
         swap(10, 20);
 
-        System.out.println("\n===== STEP 3 =====");
+        // STEP 3: RETURN TYPE METHODS
 
         System.out.println("Distance: " + calculateDistance(60, 2));
         System.out.println("Final Price: " + calculateFinalPrice(1000, 10));
-        System.out.println("Rent: " + calculateRent(500, 30));
-        System.out.println("Fuel Cost: " + calculateFuelCost(105.5, 10));
-        System.out.println("Working Hours: " + calculateWorkingHours(25, 8));
-        System.out.println("Internet Bill: " + calculateInternetBill(500, 100));
-        System.out.println("Printing Cost: " + calculatePrintingCost(5, 100));
-        System.out.println("Triangle Area: " + calculateTriangleArea(10, 6));
+        System.out.println("Rent: " + calculateRent(8000, 12));
+        System.out.println("Fuel Cost: " + calculateFuelCost(10, 105));
+        System.out.println("Working Hours: " + calculateWorkingHours(9, 17));
+        System.out.println("Internet Bill: " + calculateInternetBill(100, 2));
+        System.out.println("Printing Cost: " + calculatePrintingCost(50, 5));
+        System.out.println("Triangle Area: " + calculateTriangleArea(10, 5));
         System.out.println("Square Perimeter: " + calculateSquarePerimeter(5));
         System.out.println("Minutes: " + convertToMinutes(2));
     }
